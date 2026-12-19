@@ -2,9 +2,10 @@
 
 ## Request flow
 
-1. The React frontend uploads a PDF and receives gauge and size information.
-2. `POST /api/sizes` asks the backend to identify the pattern's size list.
-3. `POST /api/rescale` extracts the PDF text and positions.
+1. The knitter selects a PDF. The frontend calls `POST /api/sizes` to find the
+   pattern's available sizes.
+2. The knitter enters their gauge and selects the size they are making.
+3. On submission, `POST /api/rescale` extracts the PDF text and positions.
 4. An LLM parser returns the pattern's gauge and structured sections.
 5. Deterministic rules rescale counts and keep knittable stitch multiples.
 6. `pdf-lib` stamps recalculated numbers over the original PDF.
